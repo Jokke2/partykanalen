@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <!-- Hindrer zoom og lar siden gå helt ut i kantene (notch) på iPhone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Partykanalen – kontroller</title>
+
+  <!-- Fullskjerm når kontrolleren legges til på Hjem-skjermen -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Partykanalen">
+  <meta name="theme-color" content="#1b1b2f">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" id="manifestLink" href="/c/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/controller/icons/icon-180.png">
+  <link rel="icon" href="/controller/icons/icon-192.png">
+
+  <script>
+    // Kjøres før siden tegnes: manifestet får med romkoden, slik at
+    // "Legg til på Hjem-skjerm" åpner riktig rom.
+    (function () {
+      var room = new URLSearchParams(location.search).get('room');
+      if (room) document.getElementById('manifestLink').href = '/c/manifest.webmanifest?room=' + encodeURIComponent(room);
+    })();
+  </script>
+  <link rel="stylesheet" href="/controller/controller.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Status øverst -->
+    <header id="topbar">
+      <span id="who">PARTYKANALEN</span>
+      <div id="statusBox">
+        <div id="conn">Kobler til …</div>
+        <div id="statusLine"></div>
+      </div>
+      <span id="score"></span>
+      <button id="menuBtn" class="hidden" type="button">☰ Meny</button>
+    </header>
+
+    <!-- NAVN -->
+    <main id="nameView" class="view hidden">
+      <form id="nameForm" autocomplete="off">
+        <label for="nameInput">Hva heter du?</label>
+        <div class="row">
+          <input id="nameInput" maxlength="12" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Navnet ditt" enterkeyhint="done">
+          <button type="submit">OK</button>
+        </div>
+        <p id="nameError"></p>
+      </form>
+    </main>
+
+    <!-- VENTEROM: lederen trykker START -->
+    <main id="lobbyView" class="view hidden">
+      <p id="lobbyTitle"></p>
+      <p id="lobbyText"></p>
+      <button id="startBtn" class="big-btn hidden" type="button">START ▶</button>
+      <button id="renameBtn" class="link-btn" type="button">✏️ Endre navn</button>
+    </main>
+
+    <!-- SPILLMENY: lederen velger -->
+    <main id="menuView" class="view hidden">
+      <div id="gameList"></div>
+      <div id="menuSide">
+        <p id="menuPick"></p>
+        <p id="menuReason"></p>
+        <button id="playBtn" class="big-btn" type="button">SPILL ▶</button>
+        <button id="menuBackBtn" class="link-btn" type="button">← Tilbake</button>
+        <button id="menuRenameBtn" class="link-btn" type="button">✏️ Endre navn</button>
+      </div>
+    </main>
+
+    <!-- SPILL: joystick til venstre, handlingsknapp til høyre -->
+    <main id="playView" class="view hidden">
+      <div id="stickZone">
+        <div class="zone-hint">Trykk og dra her<br>for å styre</div>
+        <div id="stickBase"><div id="stickKnob"></div></div>
+      </div>
+      <div id="buttonZone">
+        <div id="actionBtn">
+          <div id="actionFill"></div>
+          <span id="actionLabel">DYTT</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- INTRO / ETTER KAMPEN: stor Klar- eller Spill igjen-knapp -->
+    <main id="readyView" class="view hidden">
+      <p id="readyTitle"></p>
+      <p id="resultText"></p>
+      <button id="readyBtn" class="big-btn" type="button">KLAR</button>
+      <p id="readyHint"></p>
+      <button id="backBtn" class="link-btn hidden" type="button">← Velg et annet spill</button>
+    </main>
+
+    <!-- Skriv inn romkode (hvis siden åpnes uten ?room=) -->
+    <main id="joinView" class="view hidden">
+      <h1>PARTYKANALEN</h1>
+      <form id="joinForm" autocomplete="off">
+        <label for="roomInput">Romkoden som står på TV-en</label>
+        <input id="roomInput" maxlength="4" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCD">
+        <button type="submit">Koble til</button>
+      </form>
+      <p id="joinError"></p>
+    </main>
+
+    <!-- Meldinger: rommet er fullt, finnes ikke, osv. -->
+    <main id="messageView" class="view hidden">
+      <p id="msgTitle"></p>
+      <p id="msgText"></p>
+      <button id="msgBtn" type="button">Prøv igjen</button>
+    </main>
+  </div>
+
+  <!-- Vises i stående modus når man spiller -->
+  <div id="rotate">
+    <div class="rotate-icon">📱</div>
+    <p>Snu telefonen</p>
+    <small>Kontrolleren brukes liggende</small>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared/players.js"></script>
+  <script src="/controller/controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partykanalen – TV</title>
+  <link rel="icon" href="/controller/icons/icon-192.png">
+  <link rel="stylesheet" href="/tv/tv.css">
+</head>
+<body>
+  <!-- Scenen er alltid 1920x1080 og skaleres som en helhet til vinduet (16:9). -->
+  <div id="stage">
+    <canvas id="game" width="1920" height="1080"></canvas>
+
+    <!-- START: QR-kode, romkode og spillerne (med navn) -->
+    <section id="startScreen" class="screen">
+      <h1 class="logo">PARTY<span>KANALEN</span></h1>
+      <p class="tagline">Spill på TV-en – mobilen er kontrolleren</p>
+
+      <div class="start-main">
+        <div class="join-card">
+          <div class="qr-wrap"><img id="qr" alt="QR-kode for å koble til"></div>
+          <p class="join-hint">Skann med mobilkameraet</p>
+          <p class="join-url">eller åpne <b id="joinHost">…</b></p>
+          <p class="room-code">Romkode <b id="roomCode">····</b></p>
+        </div>
+        <div class="slots" id="slots"><!-- fylles ut av tv.js --></div>
+      </div>
+
+      <p class="help" id="startHelp"></p>
+      <p id="soundHint">🔇 Klikk på skjermen (eller trykk en tast) for å slå på lyden</p>
+    </section>
+
+    <!-- MENY: lederen velger spill på mobilen -->
+    <section id="menuScreen" class="screen hidden">
+      <header class="menu-head">
+        <h1 class="logo small">PARTY<span>KANALEN</span></h1>
+        <div class="mini-join">
+          <img id="miniQr" alt="">
+          <div>Bli med:<br><b id="miniCode"></b></div>
+        </div>
+      </header>
+      <h2 class="menu-title">Velg spill</h2>
+      <p class="menu-sub" id="menuSub"></p>
+      <div class="cards" id="cards"><!-- spillkort fylles ut av tv.js --></div>
+      <div class="chips" id="menuChips"></div>
+    </section>
+
+    <!-- INTRO: slik spiller du + alle trykker KLAR -->
+    <section id="introScreen" class="screen hidden">
+      <div class="intro-box">
+        <p class="intro-kicker">Neste spill</p>
+        <h1 id="introTitle"></h1>
+        <p id="introTagline"></p>
+        <h3>Slik spiller du</h3>
+        <ul id="introHowTo"></ul>
+        <div class="pills" id="introPills"></div>
+        <p class="help small" id="introHelp"></p>
+      </div>
+    </section>
+
+    <!-- PAUSE: en spiller har mistet kontakten -->
+    <section id="pause" class="screen dim hidden">
+      <div class="pause-box">
+        <p class="pause-title" id="pauseTitle"></p>
+        <p class="pause-sub" id="pauseSub"></p>
+      </div>
+    </section>
+
+    <!-- ETTER KAMPEN -->
+    <section id="postgame" class="hidden">
+      <p class="post-help" id="postHelp"></p>
+      <div class="pills" id="postPills"></div>
+    </section>
+
+    <!-- Melding hvis TV-en mister kontakten med serveren -->
+    <section id="offline" class="screen dim hidden">
+      <div class="pause-box">
+        <p class="pause-title" id="offlineTitle">Mistet kontakten med serveren</p>
+        <p class="pause-sub" id="offlineSub">Prøver å koble til igjen … Sjekk at serveren kjører på PC-en.</p>
+      </div>
+    </section>
+
+    <div id="roomBadge" class="hidden">Rom <b></b></div>
+  </div>
+
+  <button id="fullscreenBtn" type="button">⛶ Fullskjerm</button>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared/players.js"></script>
+  <script src="/tv/audio.js"></script>
+  <!-- Spillene: felles verktøy først, deretter hvert spill (rekkefølgen = rekkefølgen i menyen) -->
+  <script src="/games/shared/gamekit.js"></script>
+  <script src="/games/sumo/sumo.js"></script>
+  <script src="/games/airhockey/airhockey.js"></script>
+  <script src="/games/lysloype/lysloype.js"></script>
+  <script src="/tv/portal.js"></script>
+  <script src="/tv/tv.js"></script>
+</body>
+</html>

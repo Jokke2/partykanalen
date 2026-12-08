@@ -1,0 +1,22 @@
+{
+  "name": "partykanalen",
+  "version": "1.0.0",
+  "description": "Partykanalen – partyspill på TV-en med mobiltelefoner som kontrollere (Sumo Arena, Airhockey, Lysløype).",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/simulate-controllers.js && node test/portal-logic.js && node test/sumo-logic.js && node test/airhockey-logic.js && node test/lysloype-logic.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}
